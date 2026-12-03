@@ -15,9 +15,7 @@
     --ink: #231c16;
     --soft: #514539;
     --bay: #152229;
-    --bay-2: #20343c;
     --cinnabar: #8d332b;
-    --gold: #8a6840;
     --line: rgba(35, 28, 22, 0.16);
     --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
     --text: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
@@ -31,25 +29,23 @@
     background: var(--paper);
     color: var(--ink);
     font-family: var(--text);
-    font-size: 1.18rem;
-    line-height: 1.58;
-    font-optical-sizing: auto;
+    font-size: 1.16rem;
+    line-height: 1.55;
   }
   img { max-width: 100%; display: block; }
   a { color: var(--cinnabar); text-underline-offset: 0.18em; overflow-wrap: anywhere; }
-  code { overflow-wrap: anywhere; word-break: break-word; }
   a:hover { color: var(--ink); }
   .rail {
     position: fixed;
     inset: 0 auto 0 0;
-    width: 12.5rem;
-    padding: 1.4rem 1.1rem 2rem;
+    width: 11.5rem;
+    padding: 1.4rem 1.05rem 6rem;
     background: #efe7da;
     border-right: 1px solid var(--line);
     z-index: 4;
     display: flex;
     flex-direction: column;
-    gap: 1.4rem;
+    gap: 1.3rem;
   }
   .brand {
     font-family: var(--sans);
@@ -60,26 +56,33 @@
     text-decoration: none;
     line-height: 1.45;
   }
-  .rail nav { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; }
+  .rail nav { display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
   .rail a {
     color: var(--soft);
     text-decoration: none;
     font-family: var(--sans);
-    font-size: 0.86rem;
-    letter-spacing: 0.01em;
+    font-size: 0.92rem;
   }
   .rail a:hover { color: var(--cinnabar); }
-  .page { margin-left: 12.5rem; min-width: 0; }
-  .hero {
+  .page { margin-left: 11.5rem; min-width: 0; }
+  .hero, .close-hero {
     min-height: 100vh;
-    background:
-      linear-gradient(to top, rgba(12, 14, 16, 0.86) 0%, rgba(12, 14, 16, 0.18) 48%, rgba(12, 14, 16, 0.28) 100%),
-      url("images/01-cover.jpg") center 40% / cover no-repeat;
-    color: #f7f2ea;
     display: flex;
     align-items: flex-end;
+    color: #f7f2ea;
+    scroll-margin-top: 0;
   }
-  .hero-inner { padding: 12vh 7vw 8vh; max-width: 46rem; }
+  .hero {
+    background:
+      linear-gradient(to top, rgba(10, 12, 14, 0.88) 0%, rgba(10, 12, 14, 0.28) 46%, rgba(10, 12, 14, 0.35) 100%),
+      url("images/01-cover.jpg") center 42% / cover no-repeat;
+  }
+  .close-hero {
+    background:
+      linear-gradient(to top, rgba(10, 12, 14, 0.86), rgba(10, 12, 14, 0.2) 55%),
+      url("images/05-outro.jpg") center 62% / cover no-repeat;
+  }
+  .hero-inner { padding: 12vh 6vw 7vh; max-width: 46rem; }
   .kicker, .eyebrow {
     font-family: var(--sans);
     font-weight: 470;
@@ -87,153 +90,247 @@
     text-transform: uppercase;
     font-size: 0.72rem;
   }
-  .kicker { color: #e7c7b2; margin-bottom: 1rem; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 560; letter-spacing: -0.03em; line-height: 1.02; margin: 0; }
-  h1 { font-size: clamp(3.1rem, 6vw, 5.7rem); font-weight: 620; }
+  .kicker { color: #e7c7b2; margin: 0 0 0.9rem; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 560; letter-spacing: -0.03em; line-height: 1.04; margin: 0; }
+  h1 { font-size: clamp(3.4rem, 6.4vw, 6.1rem); font-weight: 620; }
   h1 em { font-style: italic; font-weight: 460; display: block; }
-  .deck { font-size: 1.35rem; max-width: 34rem; color: #f3eadf; margin: 1.2rem 0 0; }
-  .byline { margin-top: 1.6rem; font-family: var(--sans); font-size: 0.92rem; letter-spacing: 0.04em; color: #eadfce; }
-  .byline span { display: block; margin-top: 0.35rem; color: #cbbba6; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  .byline span.soft { text-transform: none; letter-spacing: 0.01em; font-size: 0.92rem; line-height: 1.35; max-width: 24rem; color: #eadfce; }
-  .scrollcue { margin-top: 2.2rem; font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: #e7c7b2; }
-  section { padding: 5.5rem 7vw; }
+  .deck { font-size: 1.32rem; max-width: 32rem; color: #f3eadf; margin: 1rem 0 0; }
+  .byline { margin: 1.15rem 0 0; font-family: var(--sans); font-size: 0.92rem; color: #eadfce; }
+  .byline span { display: block; margin-top: 0.3rem; color: #cbbba6; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  section { padding: 5.2rem 6vw; scroll-margin-top: 4.2rem; }
   .narrow { max-width: 40rem; }
-  .wide { max-width: 68rem; }
-  h2 { font-size: clamp(2.3rem, 4vw, 3.6rem); margin-bottom: 1rem; }
-  h2 em, .pull em, blockquote em { font-style: italic; font-weight: 460; }
-  .eyebrow { color: var(--cinnabar); margin-bottom: 0.8rem; }
+  .wide { max-width: 72rem; }
+  h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); margin: 0 0 1rem; }
+  .eyebrow { color: var(--cinnabar); margin: 0 0 0.75rem; }
   p { margin: 0 0 1rem; }
-  .lede { font-size: 1.38rem; line-height: 1.45; }
-  .dark {
-    background: var(--bay);
-    color: #f4efe6;
+  .lede { font-size: 1.42rem; line-height: 1.42; }
+  .placard {
+    background: #f7f1e6;
+    border-top: 3px solid var(--cinnabar);
+    padding: 1.3rem 1.35rem 0.4rem;
   }
+  .dark { background: var(--bay); color: #f4efe6; }
   .dark .eyebrow { color: #e7b2a6; }
   .dark a { color: #f0c2b6; }
   .band { background: var(--paper-deep); }
+  .thesis {
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+  }
+  .pull {
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+    line-height: 1.14;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    margin: 0 0 1.4rem;
+    color: var(--cinnabar);
+  }
   .split {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
-    gap: 3rem;
+    gap: 2.6rem;
     align-items: center;
   }
   figure { margin: 0; }
   figcaption, .cap {
     font-family: var(--sans);
     font-size: 0.78rem;
-    letter-spacing: 0.02em;
     line-height: 1.45;
     color: var(--soft);
-    margin-top: 0.65rem;
+    margin-top: 0.6rem;
   }
-  .dark figcaption, .dark .cap { color: #c9bfb2; }
-  .frame img { width: 100%; height: auto; }
-  .pull {
-    font-family: var(--serif);
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
-    line-height: 1.18;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    margin: 2rem 0;
-    color: var(--cinnabar);
+  .dark figcaption, .dark .cap, .plate figcaption { color: #c9bfb2; }
+  .plate {
+    min-height: 100vh;
+    margin: 0;
+    background: #0c1216;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    scroll-margin-top: 3.2rem;
   }
-  .dark .pull { color: #f0d2c4; }
+  .plate img {
+    width: 100%;
+    height: min(82vh, 980px);
+    object-fit: contain;
+    background: #0c1216;
+  }
+  .plate figcaption { padding: 0.85rem 6vw 1.5rem; max-width: 46rem; }
+  .room-photo {
+    background: #10181c;
+    padding: 1.2rem;
+  }
+  .room-photo img { width: 100%; height: auto; }
   blockquote {
-    margin: 1.4rem 0;
-    padding: 0 0 0 1.1rem;
+    margin: 1.5rem 0;
+    padding: 0 0 0 1.05rem;
     border-left: 2px solid var(--cinnabar);
-    font-size: 1.28rem;
-    line-height: 1.4;
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
   }
+  blockquote p { margin: 0 0 0.45rem; }
   blockquote footer {
     margin-top: 0.55rem;
     font-family: var(--sans);
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
     color: var(--soft);
   }
-  .dark blockquote footer { color: #c9bfb2; }
-  .timeline { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0; }
+  .timeline { list-style: none; padding: 0; margin: 1.6rem 0 0; }
   .timeline li {
     display: grid;
-    grid-template-columns: 7.2rem 1fr;
-    gap: 1rem;
-    padding: 0.85rem 0;
+    grid-template-columns: 8.4rem 1fr;
+    gap: 1.1rem;
+    padding: 1rem 0;
     border-top: 1px solid var(--line);
+    align-items: baseline;
   }
   .timeline b {
-    font-family: var(--sans);
-    font-weight: 580;
-    font-size: 0.92rem;
+    font-family: var(--serif);
+    font-weight: 560;
+    font-size: 1.45rem;
+    letter-spacing: -0.03em;
     color: var(--cinnabar);
   }
-  .player {
-    margin: 1.4rem 0 0.4rem;
-    padding: 0.9rem 1rem 0.8rem;
-    background: rgba(255,255,255,0.38);
-    border: 1px solid var(--line);
+  .listen {
+    display: flex;
+    gap: 0.95rem;
+    align-items: center;
+    margin: 1.35rem 0 0.35rem;
+    padding: 0.85rem 0.95rem;
+    max-width: 34rem;
+    background: rgba(255, 250, 244, 0.94);
+    color: var(--ink);
+    border: 1px solid rgba(35, 28, 22, 0.14);
   }
-  .dark .player { background: rgba(255,255,255,0.04); border-color: rgba(243,238,228,0.16); }
-  .player p { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.45rem; }
-  audio { width: min(100%, 36rem); height: 2rem; }
-  .transcript { margin-top: 0.7rem; font-size: 0.98rem; color: var(--soft); }
-  .dark .transcript { color: #ddd4c8; }
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .on-photo .listen, .dark .listen {
+    background: rgba(12, 14, 16, 0.62);
+    color: #f7f2ea;
+    border-color: rgba(247, 242, 234, 0.28);
+  }
+  .hit {
+    flex: 0 0 auto;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--cinnabar);
+    color: white;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .hit:focus-visible, .track:focus-visible, .now button:focus-visible {
+    outline: 2px solid #e7c7b2;
+    outline-offset: 3px;
+  }
+  .glyph {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0.55rem 0 0.55rem 0.95rem;
+    border-color: transparent transparent transparent #fff;
+    margin-left: 0.22rem;
+  }
+  .listen.is-on .glyph {
+    width: 0.78rem;
+    height: 0.95rem;
+    border: 0;
+    margin: 0;
+    background:
+      linear-gradient(#fff, #fff) left / 0.22rem 100% no-repeat,
+      linear-gradient(#fff, #fff) right / 0.22rem 100% no-repeat;
+  }
+  .listen-copy { min-width: 0; flex: 1; }
+  .who, .what, .time {
+    font-family: var(--sans);
+    margin: 0;
+  }
+  .who { font-size: 1.02rem; letter-spacing: 0.01em; }
+  .what, .time { font-size: 0.78rem; letter-spacing: 0.04em; opacity: 0.82; }
+  .what { margin-top: 0.15rem; }
+  .track {
+    margin-top: 0.55rem;
+    height: 0.35rem;
+    background: rgba(35, 28, 22, 0.16);
+    cursor: pointer;
+  }
+  .on-photo .track, .dark .track { background: rgba(247, 242, 234, 0.28); }
+  .track i { display: block; height: 100%; width: 0; background: var(--cinnabar); }
+  .time { margin-top: 0.35rem; }
+  audio.clip { display: none; }
+  .words { margin: 0.7rem 0 0; max-width: 40rem; }
+  .words summary {
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+  .dark .words summary { color: #e7c7b2; }
+  .words p { margin: 0.55rem 0 0; font-size: 1.02rem; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
   .card {
-    background: rgba(255,255,255,0.34);
+    background: rgba(255,255,255,0.45);
     border: 1px solid var(--line);
-    padding: 1.1rem 1.15rem 0.9rem;
+    padding: 1.15rem 1.15rem 0.4rem;
   }
-  .card h3 { font-size: 1.35rem; margin-bottom: 0.45rem; }
-  .card p { font-size: 1.02rem; margin: 0; }
+  .card h3 { font-size: 1.45rem; margin-bottom: 0.4rem; }
   .poem {
     font-family: var(--serif);
-    font-size: clamp(1.7rem, 3vw, 2.35rem);
-    line-height: 1.28;
+    font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+    line-height: 1.25;
     font-weight: 500;
     letter-spacing: -0.03em;
-    max-width: 38rem;
+    margin: 0 0 0.8rem;
   }
-  .close-hero {
-    min-height: 88vh;
-    background:
-      linear-gradient(to top, rgba(14,16,18,0.78), rgba(14,16,18,0.12) 50%),
-      url("images/05-outro.jpg") center 60% / cover no-repeat;
-    color: #f7f2ea;
-    display: flex;
-    align-items: flex-end;
-  }
-  .close-hero .hero-inner { max-width: 40rem; }
-  .close-hero .player { margin-bottom: 3.4rem; }
   .credits { font-size: 1.02rem; }
-  .credits h2 { margin-bottom: 0.4rem; }
-  .credits h3 { font-size: 1.45rem; margin: 2rem 0 0.6rem; }
+  .credits h3 { font-size: 1.4rem; margin: 1.8rem 0 0.55rem; }
   .note {
     background: #f7f1df;
     border-top: 3px solid var(--cinnabar);
-    padding: 1.2rem 1.3rem;
-    margin: 1rem 0 1.4rem;
+    padding: 1.15rem 1.25rem 0.3rem;
+    margin: 0.4rem 0 0.6rem;
   }
-  .bib { padding-left: 1.1rem; }
+  .bib { padding-left: 1.15rem; }
   .bib li { margin: 0 0 0.7rem; }
-  .sound {
+  .now {
     position: fixed;
-    right: 1.1rem;
-    bottom: 1.1rem;
-    z-index: 6;
-    border: 1px solid rgba(35,28,22,0.25);
-    background: #f7f1e6;
-    color: var(--ink);
+    left: calc(11.5rem + 1.2rem);
+    right: auto;
+    bottom: 1rem;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: min(28rem, calc(100vw - 14rem));
+    padding: 0.55rem 0.7rem;
+    background: #231c16;
+    color: #f7f2ea;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+  }
+  .now[hidden] { display: none; }
+  .now button {
+    border: 0;
+    background: var(--cinnabar);
+    color: white;
     font-family: var(--sans);
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     font-size: 0.72rem;
-    padding: 0.75rem 0.9rem;
+    padding: 0.7rem 0.8rem;
     cursor: pointer;
   }
-  .sound[aria-pressed="true"] { background: var(--bay); color: #f4efe6; }
+  .now p { margin: 0; font-family: var(--sans); font-size: 0.84rem; }
+  .now .sub { opacity: 0.7; font-size: 0.72rem; margin-top: 0.12rem; }
   footer.end {
-    padding: 1.5rem 7vw 4rem;
+    padding: 1.2rem 6vw 6.5rem;
     font-family: var(--sans);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
@@ -246,35 +343,30 @@
       top: 0;
       width: 100%;
       max-width: 100%;
-      min-width: 0;
       flex-direction: row;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
       overflow: hidden;
-      padding: 0.7rem 0.8rem;
+      padding: 0.65rem 0.75rem;
       border-right: 0;
       border-bottom: 1px solid var(--line);
     }
     .rail nav {
       flex-direction: row;
-      gap: 0.9rem;
-      flex: 1;
-      min-width: 0;
+      gap: 0.85rem;
       overflow-x: auto;
+      min-width: 0;
     }
-    .rail a { white-space: nowrap; }
-    .brand { white-space: nowrap; }
-    .page { margin-left: 0; width: 100%; max-width: 100%; }
+    .rail a, .brand { white-space: nowrap; }
+    .page { margin-left: 0; }
     .split, .cards, .timeline li { grid-template-columns: 1fr; }
-    section { padding: 3.4rem 1.2rem; }
-    .hero-inner, .close-hero .hero-inner {
-      width: 100vw;
-      max-width: 100vw;
-      padding: 14vh 1.15rem 5.6rem;
-    }
-    .narrow, .wide { max-width: calc(100vw - 2.4rem); }
-    h1 { font-size: 2.85rem; }
-    .deck { font-size: 1.16rem; max-width: 100%; }
+    .timeline b { font-size: 1.25rem; }
+    section { padding: 3.2rem 1.15rem; }
+    .hero-inner { width: 100%; max-width: 100%; padding: 18vh 1.15rem 6.2rem; }
+    .deck, .listen { max-width: 100%; }
+    h1 { font-size: 3rem; }
+    .now { left: 0.6rem; width: calc(100vw - 1.2rem); }
+    .plate figcaption { padding-left: 1.15rem; padding-right: 1.15rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -285,71 +377,76 @@
 <aside class="rail">
   <a class="brand" href="#open">Behind<br>the Gates</a>
   <nav>
-    <a href="#open">Open</a>
-    <a href="#about">About</a>
-    <a href="#question">Question</a>
+    <a href="#open">Listen</a>
     <a href="#law">The law</a>
     <a href="#island">The island</a>
-    <a href="#record">On the record</a>
+    <a href="#record">Dale Ching</a>
     <a href="#walls">The walls</a>
-    <a href="#families">Paper families</a>
-    <a href="#citizenship">Citizenship</a>
     <a href="#close">Close</a>
     <a href="#credits">Credits</a>
   </nav>
 </aside>
 
 <main class="page">
-  <header class="hero" id="open">
+  <header class="hero on-photo" id="open">
     <div class="hero-inner">
       <p class="kicker">Angel Island · San Francisco Bay · 1910–1940</p>
       <h1>Behind <em>the Gates</em></h1>
       <p class="deck">Chinese American immigration and discrimination at Angel Island.</p>
+      <div class="listen" data-title="Opening">
+        <button class="hit" type="button" aria-label="Play the opening, read by Bailey Saevitzon"><span class="glyph"></span></button>
+        <div class="listen-copy">
+          <p class="who">Play the opening</p>
+          <p class="what">Read by Bailey Saevitzon · 40 seconds</p>
+          <div class="track" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Opening progress"><i></i></div>
+          <p class="time">0:00</p>
+        </div>
+        <audio class="clip" preload="auto" playsinline src="audio/intro.mp3"></audio>
+      </div>
       <p class="byline">Bailey Saevitzon
         <span>Asian American Studies · Fall 2026 · GSI Victor</span>
       </p>
-      <p class="scrollcue">Begin with the bay</p>
     </div>
   </header>
 
   <section id="about">
     <div class="narrow">
-      <p class="eyebrow">Project</p>
-      <h2>What this page is holding.</h2>
-      <p class="lede">This is a story about a gate that was built to doubt people. Between 1910 and 1940, the U.S. Immigration Station on Angel Island, in San Francisco Bay, held immigrants who officials were not ready to admit. Chinese people, targeted by name in the Chinese Exclusion Act of 1882, were kept the longest. They were examined, separated from their families, and questioned about rooms, neighbors, and the number of steps to a house, until a file decided whether their lives here could start.</p>
-      <p>I made this page, as Bailey Saevitzon, to follow one question from my project abstract: how that system reached into family, identity, and the chance to build a life, and how people answered it. The voices here are not interviews I recorded. They are already public. Dale Ching, whose Chinese name was Ching Te-Chung, told his story to Michael Johnson at KQED on November 26, 2004, and then told it for years as a docent. The other voices are unsigned poems, carved into the detention barracks and later translated by Him Mark Lai, Genny Lim, and Judy Yung. The research underneath the narration comes from Erika Lee, Estelle T. Lau, the National Park Service, and the National Archives. Original art, a short score, and my own reading of the narration carry the sections. A full credit list, a consent note, and the bibliography are at the end. The archive script that matches this page is the PDF filed with it.</p>
+      <div class="placard">
+        <p class="eyebrow">Project</p>
+        <h2>What this page is holding.</h2>
+        <p class="lede">This is a story about a gate that was built to doubt people. Between 1910 and 1940, the U.S. Immigration Station on Angel Island, in San Francisco Bay, held immigrants who officials were not ready to admit. Chinese people, targeted by name in the Chinese Exclusion Act of 1882, were kept the longest. They were examined, separated from their families, and questioned about rooms, neighbors, and the number of steps to a house, until a file decided whether their lives here could start.</p>
+        <p>I made this page, as Bailey Saevitzon, to follow one question from my project abstract: how that system reached into family, identity, and the chance to build a life, and how people answered it. The voices here are not interviews I recorded. They are already public. Dale Ching, whose Chinese name was Ching Te-Chung, told his story to Michael Johnson at KQED on November 26, 2004, and then told it for years as a docent. The other voices are unsigned poems, carved into the detention barracks and later translated by Him Mark Lai, Genny Lim, and Judy Yung. The research underneath the narration comes from Erika Lee, Estelle T. Lau, the National Park Service, and the National Archives. The photographs are historical. The sound is my reading. Credits, a consent note, and the bibliography are at the end.</p>
+      </div>
     </div>
   </section>
 
-  <section class="band" id="question">
+  <section class="band thesis" id="question">
     <div class="narrow">
       <p class="eyebrow">Introduction</p>
-      <h2>A question you can see from this side of the bay.</h2>
-      <p>Immigration made the United States, and it did not make a single door. In 1882 Congress wrote a door that Chinese laborers were not allowed to use, and wrote, in the same act, that Chinese immigrants could not become citizens. Angel Island is where that sentence became a place. I care about it for the reason in the abstract: the island sits in the bay beside Berkeley and San Francisco. The history is not elsewhere. On a clear day it is part of the water this region looks at.</p>
       <p class="pull">The law did not only turn people away. It taught the country to treat Chinese arrival as something that had to be disproved.</p>
-      <p>The question of the project is how that suspicion shaped family relationships, identities, and the chance to settle, and how immigrants answered it with memory, strategy, and writing. The page stays inside that question. It is about Chinese detention at Angel Island during the exclusion era. It is not a history of every immigrant the station processed, and it is not a history of every Asian American community.</p>
-      <div class="player">
-        <p>Opening narration · read by Bailey Saevitzon</p>
-        <audio class="clip" controls preload="metadata" src="audio/intro.m4a"></audio>
-        <p class="transcript">Transcript: “This is Behind the Gates. My name is Bailey Saevitzon. From 1910 to 1940, Angel Island, in San Francisco Bay, was where many Chinese immigrants had to prove they were allowed to enter the United States. The Chinese Exclusion Act had already named Chinese laborers as people the country did not want. The island turned that law into locked rooms, medical exams, and questions that could last for months. Some of the people who waited wrote poems into the wooden walls. This project follows what that system did to family, identity, and the idea of being accepted, and how people answered it anyway.”</p>
-      </div>
+      <p>Immigration made the United States, and it did not make a single door. In 1882 Congress wrote a door that Chinese laborers were not allowed to use, and wrote, in the same act, that Chinese immigrants could not become citizens. Angel Island is where that sentence became a place. The island sits in the bay beside Berkeley and San Francisco. The history is not elsewhere.</p>
+      <p>The question of the project is how that suspicion shaped family relationships, identities, and the chance to settle, and how immigrants answered it with memory, strategy, and writing. The page stays inside that question. It is about Chinese detention at Angel Island during the exclusion era.</p>
+      <details class="words">
+        <summary>Words in the opening</summary>
+        <p>This is Behind the Gates. My name is Bailey Saevitzon. From 1910 to 1940, Angel Island, in San Francisco Bay, was where many Chinese immigrants had to prove they were allowed to enter the United States. The Chinese Exclusion Act had already named Chinese laborers as people the country did not want. The island turned that law into locked rooms, medical exams, and questions that could last for months. Some of the people who waited wrote poems into the wooden walls. This project follows what that system did to family, identity, and the idea of being accepted, and how people answered it anyway.</p>
+      </details>
     </div>
   </section>
 
   <section id="law">
     <div class="wide">
       <div class="narrow">
-        <p class="eyebrow">01 · Purpose: show how the suspicion was built, before anyone reached the dock</p>
+        <p class="eyebrow">The law</p>
         <h2>The country wrote the gate first.</h2>
         <p>Chinese workers were recruited into California. Gold, after 1848. The Central Pacific Railroad, in the 1860s. Farms that wanted experienced hands. People also left Guangdong because the Taiping Rebellion had torn southern China apart. The National Park Service tells that history as a labor story that curdled. When the depression of the 1870s hit, white workers in the West recast Chinese neighbors as the reason wages fell. Politicians in California made a career of the accusation.</p>
         <p>On May 6, 1882, the Chinese Exclusion Act barred Chinese laborers, skilled and unskilled, and people employed in mining, from entering for ten years. Merchants, students, teachers, diplomats, and travelers could still come, with papers. The same law forbade courts from naturalizing Chinese immigrants. It was the first time Congress restricted immigration by race. The National Archives keeps the case files, identification records, and government paperwork that show how the ban was actually run: not as a speech, but as a system of documents.</p>
         <p>The ban thickened. The Scott Act of 1888 stopped laborers who had left from coming back. The Geary Act of 1892 extended exclusion and required Chinese residents to carry a certificate, with the burden of proof on them. In 1902, and then in 1904, Congress left exclusion in place without an end date. Erika Lee describes what grew up around these laws as gatekeeping: a national practice of sorting people at the border by race and class, and a bureaucracy, photographs, interrogations, files, built to make the sorting stick. Angel Island is that bureaucracy with a shoreline.</p>
       </div>
       <ol class="timeline">
-        <li><b>1848–1869</b><span>Gold, the Taiping Rebellion, and the transcontinental railroad bring Chinese workers into California. The railroad is finished. The welcome is not.</span></li>
+        <li><b>1848</b><span>Gold, the Taiping Rebellion, and then the railroad bring Chinese workers into California. The railroad is finished in 1869. The welcome is not.</span></li>
         <li><b>1870s</b><span>Depression. Chinese immigrants are blamed for falling wages, especially in California politics.</span></li>
         <li><b>1882</b><span>Chinese Exclusion Act. Laborers barred for ten years. Naturalization closed.</span></li>
-        <li><b>1888–1904</b><span>Scott Act, Geary Act, then exclusion with no end date. Papers become the price of staying.</span></li>
+        <li><b>1888</b><span>Scott Act, then the Geary Act in 1892, then exclusion with no end date in 1902 and 1904. Papers become the price of staying.</span></li>
         <li><b>1906</b><span>San Francisco’s earthquake and fire destroy birth records. Claims of citizenship, and the paper slots that follow, become harder to check and easier to invent.</span></li>
         <li><b>1910</b><span>January 21. The station opens at China Cove, chosen because an island is easy to seal.</span></li>
         <li><b>1940</b><span>August 12, the administration building burns. On November 5 the station moves to San Francisco.</span></li>
@@ -359,38 +456,49 @@
     </div>
   </section>
 
-  <section class="dark" id="island">
+  <figure class="plate" id="island">
+    <img src="images/02-ferry.jpg" alt="A boy sits across a table from two officers and a man in a suit during an immigration interview at Angel Island.">
+    <figcaption>Immigration interview on Angel Island. National Archives, photograph 7452280. Public domain. The boy is not identified here, and he is not Dale Ching.</figcaption>
+  </figure>
+
+  <section class="dark">
     <div class="wide split">
-      <figure class="frame">
-        <img src="images/02-ferry.jpg" alt="A boy sits across a table from two officers and a man in a suit during an immigration interview at Angel Island.">
-        <figcaption>Immigration interview on Angel Island. National Archives, photograph 7452280. Public domain.</figcaption>
-      </figure>
       <div>
-        <p class="eyebrow">02 · Purpose: put the law inside a locked building</p>
+        <p class="eyebrow">The island</p>
         <h2>The island was chosen because it could hold people apart.</h2>
         <p>People still call Angel Island the Ellis Island of the West. The nickname is only half true. Ellis Island was built to move Europeans into the country, often in hours or a few days. Angel Island was placed in the bay, the Park Service writes, so officials could control entry, cut detainees off from people on the mainland, and slow disease. Isolation was the design.</p>
         <p>The station opened on January 21, 1910, at China Cove. Walter J. Mathews’s compound included an administration building, a hospital, a powerhouse, a wharf, and a detention center with a guard tower. When a ship reached the bay, officers boarded and read papers. Passengers whose documents looked sufficient could land. Everyone else took a ferry to the island.</p>
         <p>There they were separated by race and by sex. Children under twelve could stay with their mothers. A medical exam came first. If an examiner found disease, entry could stop there. Then came a hearing that worked like an interrogation: two inspectors, a stenographer, a translator, and questions about a life in a village, asked so that any mismatch could sink the case. The Park Service says this could take days, months, or years. Doors were locked. Mail was read. Visitors waited until a case cleared. Men read or listened to records. Women sewed and knitted, and sometimes were allowed to walk the grounds.</p>
       </div>
+      <figure class="room-photo">
+        <img src="images/03-barracks.jpg" alt="Historical photograph of the Angel Island detention dormitory, with stacked metal bunks and one window at the far end.">
+        <figcaption>Dormitory at the immigration station. Photograph from the Hart Hyatt North papers, Bancroft Library. Public domain. Dale Ching remembered three-tier bunks, lights out at ten, and no privacy in the washrooms.</figcaption>
+      </figure>
     </div>
-    <div class="wide" style="margin-top:3rem">
-      <div class="split">
-        <div>
-          <p>The National Park Service estimates the station may have processed as many as a million people, including on the order of 250,000 Chinese and a large number of Japanese immigrants, along with people from many other places. Other published accounts put Chinese arrivals closer to 175,000. I keep both numbers visible because the exact count is uncertain, and because the argument does not need the larger one. Chinese immigrants were singled out for a length and a kind of questioning that the exclusion laws had invented for them.</p>
-          <p>Most were eventually admitted. That fact matters. The injury was not only deportation. It was the wait, the presumption, and the demand that a person recite their own family until it matched a file. Being allowed in, later, did not erase the months the country had spent treating arrival as a crime to be confessed or disproved.</p>
-        </div>
-        <figure>
-          <img src="images/03-barracks.jpg" alt="Historical photograph of the Angel Island detention dormitory, with stacked metal bunks and one window at the far end.">
-          <figcaption>Dormitory at the immigration station. Photograph from the Hart Hyatt North papers, Bancroft Library. Public domain. Dale Ching remembered three-tier bunks, lights out at ten, and no privacy in the washrooms.</figcaption>
-        </figure>
-      </div>
+    <div class="narrow" style="margin-top:2.2rem">
+      <p>The National Park Service estimates the station may have processed as many as a million people, including on the order of 250,000 Chinese and a large number of Japanese immigrants, along with people from many other places. Other published accounts put Chinese arrivals closer to 175,000. I keep both numbers visible because the exact count is uncertain, and because the argument does not need the larger one. Chinese immigrants were singled out for a length and a kind of questioning that the exclusion laws had invented for them.</p>
+      <p>Most were eventually admitted. That fact matters. The injury was not only deportation. It was the wait, the presumption, and the demand that a person recite their own family until it matched a file. Being allowed in, later, did not erase the months the country had spent treating arrival as a crime to be confessed or disproved.</p>
     </div>
   </section>
 
   <section id="record">
     <div class="narrow">
-      <p class="eyebrow">03 · Purpose: one life, edited, so the system has a voice and a name</p>
-      <h2>Dale Ching, on the record.</h2>
+      <p class="eyebrow">On the record</p>
+      <h2>Dale Ching.</h2>
+      <div class="listen" data-title="Dale Ching’s account">
+        <button class="hit" type="button" aria-label="Play Dale Ching’s account, read by Bailey Saevitzon"><span class="glyph"></span></button>
+        <div class="listen-copy">
+          <p class="who">Play Ching’s account</p>
+          <p class="what">Bailey reading his public interview · not his voice · 47 seconds</p>
+          <div class="track" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Ching recording progress"><i></i></div>
+          <p class="time">0:00</p>
+        </div>
+        <audio class="clip" preload="metadata" playsinline src="audio/ching.mp3"></audio>
+      </div>
+      <details class="words">
+        <summary>Words in this recording</summary>
+        <p>Dale Ching, whose Chinese name was Ching Te-Chung, was sixteen when he reached San Francisco in 1937. He told this story in public, to KQED, on November 26, 2004, and he repeated it for years as a docent. A narrator is reading his published words. This is not his voice. He said he expected to see his father, and to be in Golden Mountain. Instead, officials told him he had to go to Angel Island and prove that he was a citizen. He stayed three and a half months. He said he was waiting, waiting for the interrogation. Years later he said the history had to be there forever, for the next generation and the generation after.</p>
+      </details>
       <p>In 1937 Dale Ching left his village for San Francisco. He was sixteen. His Chinese name was Ching Te-Chung. His father and brothers were already here. His mother and a younger brother stayed behind. The crossing from Hong Kong took about twenty-two days. He thought a citizen’s papers would let him walk off the ship into what he called Golden Mountain.</p>
       <blockquote>
         <p>I was expecting to see my father right there and I’d be in Golden Mountain, as they say San Francisco. But I was wrong, I didn’t even see my father when I got in here.</p>
@@ -407,11 +515,6 @@
         <p>I was waiting, waiting for the interrogation. When after the interrogation then we can more or less freely talk about things.</p>
         <footer>Dale Ching, 2004. Before the interrogation, he said, people were afraid a stranger might be reporting to an official.</footer>
       </blockquote>
-      <div class="player">
-        <p>Bailey Saevitzon reading Ching’s public account · this is not his voice</p>
-        <audio class="clip" controls preload="metadata" src="audio/ching.m4a"></audio>
-        <p class="transcript">Bailey reads the edited story above: sixteen, 1937, Golden Mountain, the order to prove citizenship, three and a half months, waiting for the interrogation. Full wording is in the archive script.</p>
-      </div>
       <p>Admission was not the end of the suspicion. Ching went to school in San Francisco. He learned English because he wanted, in his words, “the American way.” When the war came he enlisted, ahead of the draft. In the service, he said, the island came with him.</p>
       <blockquote>
         <p>I went forward, somebody keep pulling me back from behind. My history kept pulling me back. … When I first got here they locked me up in there and I didn’t have any criminal record.</p>
@@ -429,29 +532,37 @@
   <section class="dark" id="walls">
     <div class="wide split">
       <div>
-        <p class="eyebrow">04 · Purpose: let detained people speak in the record they made themselves</p>
+        <p class="eyebrow">The walls</p>
         <h2>The walls were the other archive.</h2>
-        <p>About ten months after men were housed in the detention barracks, poems started to appear. They were carved into unfinished wood with the ends of ink brushes. The Park Service says they carry frustration, resentment, and unhappiness. Immigrants left very few first-person files the government meant to keep. In 1970 Alexander Weiss, a state park ranger, found the writing. The barracks had been close to demolition. The poems are why the building is still a place you can visit.</p>
-        <p>The Angel Island Immigration Station Foundation counts 154 recorded and translated poems and inscriptions, most of them from <em>Island</em>, by Him Mark Lai, Genny Lim, and Judy Yung, and from Charles Egan’s later collection. The poets were largely Cantonese-speaking men from the Pearl River Delta. Many had limited formal schooling and still wrote in the old forms. The poems are usually unsigned and undated. The foundation says the anonymity was often fear of punishment. None of the identified poems appear to have been written by women. Women’s detention is real in the government record, and thinner on the wood. That absence is part of the history, not a reason to pretend the walls speak for everyone.</p>
         <p class="poem">There are tens of thousands of poems on these walls.<br>They are all cries of suffering and sadness.<br>The day that I am rid of this prison and become successful,<br>I must remember that this chapter once existed.</p>
-        <p class="cap">Anonymous detainee. English translation published in Him Mark Lai, Genny Lim, and Judy Yung, <em>Island: Poetry and History of Chinese Immigrants on Angel Island, 1910–1940</em>, and reprinted for classrooms by Facing History &amp; Ourselves. Four lines, quoted here for comment. The Chinese original is on the barracks wall and in that book.</p>
-        <div class="player">
-          <p>Poem, read by Bailey Saevitzon · not the poet’s voice</p>
-          <audio class="clip" controls preload="metadata" src="audio/poem.m4a"></audio>
+        <p class="cap">Anonymous detainee. English translation published in Him Mark Lai, Genny Lim, and Judy Yung, <em>Island: Poetry and History of Chinese Immigrants on Angel Island, 1910–1940</em>, and reprinted for classrooms by Facing History &amp; Ourselves. Four lines, quoted here for comment.</p>
+        <div class="listen" data-title="The barracks poem">
+          <button class="hit" type="button" aria-label="Play the barracks poem, read by Bailey Saevitzon"><span class="glyph"></span></button>
+          <div class="listen-copy">
+            <p class="who">Play the poem</p>
+            <p class="what">Bailey reading the translation · not the poet’s voice · 31 seconds</p>
+            <div class="track" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Poem progress"><i></i></div>
+            <p class="time">0:00</p>
+          </div>
+          <audio class="clip" preload="metadata" playsinline src="audio/poem.mp3"></audio>
         </div>
         <p class="poem" style="margin-top:2rem; font-size:1.55rem">America has power, but not justice.<br>In prison, we were victimized as if we were guilty.<br>Given no opportunity to explain, it was really brutal.<br>I bow my head in reflection but there is nothing I can do.</p>
-        <p class="cap">Anonymous detainee. Same translation history: Lai, Lim, and Yung, <em>Island</em>, classroom reprint by Facing History &amp; Ourselves.</p>
+        <p class="cap">Anonymous detainee. Same translation history: Lai, Lim, and Yung, <em>Island</em>, classroom reprint by Facing History &amp; Ourselves. This second poem is on the page only. It is not in the recording.</p>
       </div>
-      <figure>
+      <figure class="room-photo">
         <img src="images/04-wall.jpg" alt="A panel of Chinese poems from the Angel Island detention barracks.">
         <figcaption>Poems from the detention barracks, photographed in 2010. Photograph by Ihumteam13, released to the public domain. Wikimedia Commons.</figcaption>
       </figure>
+    </div>
+    <div class="narrow" style="margin-top:2.4rem">
+      <p>About ten months after men were housed in the detention barracks, poems started to appear. They were carved into unfinished wood with the ends of ink brushes. The Park Service says they carry frustration, resentment, and unhappiness. Immigrants left very few first-person files the government meant to keep. In 1970 Alexander Weiss, a state park ranger, found the writing. The barracks had been close to demolition. The poems are why the building is still a place you can visit.</p>
+      <p>The Angel Island Immigration Station Foundation counts 154 recorded and translated poems and inscriptions, most of them from <em>Island</em>, by Him Mark Lai, Genny Lim, and Judy Yung, and from Charles Egan’s later collection. The poets were largely Cantonese-speaking men from the Pearl River Delta. Many had limited formal schooling and still wrote in the old forms. The poems are usually unsigned and undated. The foundation says the anonymity was often fear of punishment. None of the identified poems appear to have been written by women. Women’s detention is real in the government record, and thinner on the wood. That absence is part of the history, not a reason to pretend the walls speak for everyone.</p>
     </div>
   </section>
 
   <section class="band" id="families">
     <div class="narrow">
-      <p class="eyebrow">05 · Purpose: show the answer, not only the injury</p>
+      <p class="eyebrow">Paper families</p>
       <h2>Families the law would not recognize, made legible on paper.</h2>
       <p>After the 1906 earthquake and fire destroyed San Francisco birth records, Chinese residents could claim they had been born in the city, and a citizen could later claim children born in China. Some of those children were real. Some of the slots were sold or given. The person who arrived holding a slot was called a paper son or a paper daughter. Officials answered with the interrogation Ching watched people endure: minute questions, memorized coaching papers, the risk that one wrong window or one wrong ancestor would end the case.</p>
       <p>Estelle T. Lau’s <em>Paper Families</em> is the book that keeps me from telling this as a simple story of fraud. The exclusion laws had already refused ordinary Chinese family migration. Kinship had to survive as a document. People built relationships the state would accept because the state would not accept the relationships they actually had. Ching, who said he did not need a coaching book, still understood the quiet in the barracks. He would not interrupt a stranger muttering answers. “We don’t want to jeopardize the other guy’s freedom.”</p>
@@ -471,7 +582,7 @@
 
   <section id="citizenship">
     <div class="narrow">
-      <p class="eyebrow">06 · Purpose: bring the thesis back to acceptance, which the abstract asked for</p>
+      <p class="eyebrow">Citizenship</p>
       <h2>Citizenship was the thing the act withheld, and the thing people kept claiming.</h2>
       <p>The Chinese Exclusion Act did two kinds of harm at once. It blocked entry, and it blocked belonging. A person could live and work in the United States for decades and still be told, in statute, that citizenship was not for them. Angel Island administered the first harm. The second one followed people onto the mainland, into Ching’s job search, into the decision by so many paper sons to stay quiet.</p>
       <p>The station’s administration building burned on August 12, 1940. On November 5 the work moved to a landlocked office in San Francisco. The law outlived the building. In 1943, with China a wartime ally, Congress repealed exclusion, allowed Chinese immigrants to naturalize, and replaced the ban with a quota of 105 a year. Repeal was real. Equality was not what 105 means. The national-origins system itself lasted until the Immigration and Nationality Act of 1965.</p>
@@ -480,16 +591,22 @@
     </div>
   </section>
 
-  <section class="close-hero" id="close">
+  <section class="close-hero on-photo" id="close">
     <div class="hero-inner">
       <p class="kicker">Outro</p>
-      <h2 style="font-size:clamp(2.4rem,4vw,3.8rem)">The gate was built to finish the story. The poems, and then a docent, refused the ending.</h2>
+      <h2 style="font-size:clamp(2.3rem,4vw,3.6rem)">The gate was built to finish the story. The poems, and then a docent, refused the ending.</h2>
       <p class="deck">An anonymous writer promised to remember the chapter on the wall. Dale Ching, decades later, said the history had to be there for the generation after his. Citizenship, here, is that insistence: a claim people kept making after the file had already spoken.</p>
-      <div class="player">
-        <p>Closing narration · Bailey Saevitzon, with the original score if you have it on</p>
-        <audio class="clip" controls preload="metadata" src="audio/outro.m4a"></audio>
+      <div class="listen" data-title="Close">
+        <button class="hit" type="button" aria-label="Play the close, read by Bailey Saevitzon"><span class="glyph"></span></button>
+        <div class="listen-copy">
+          <p class="who">Play the close</p>
+          <p class="what">Bailey Saevitzon · 46 seconds</p>
+          <div class="track" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Closing progress"><i></i></div>
+          <p class="time">0:00</p>
+        </div>
+        <audio class="clip" preload="metadata" playsinline src="audio/outro.mp3"></audio>
       </div>
-      <p class="cap" style="color:#eadfce">The immigration station and its wharf, from the Hart Hyatt North photographs at the Bancroft Library. Public domain. The music under the sound button is original, for this project.</p>
+      <p class="cap" style="color:#eadfce">The immigration station and its wharf, from the Hart Hyatt North photographs at the Bancroft Library. Public domain.</p>
     </div>
   </section>
 
@@ -519,8 +636,7 @@
 
       <h3>Producers and audio</h3>
       <p>Producer, writer, researcher, editor, and page: Bailey Saevitzon.</p>
-      <p>Narration, read by Bailey Saevitzon: the opening, Dale Ching’s account, the barracks poem, and the close. The voice is not Dale Ching’s and not the poet’s.</p>
-      <p>Music under the sound button is original for this project. Nothing commercial was added to the readings.</p>
+      <p>The sound of the page is four readings by Bailey Saevitzon: the opening, on the cover; Dale Ching’s account; the barracks poem; and the close. Press the round button in each of those scenes. The voice is not Dale Ching’s and not the poet’s. Nothing else is mixed under the readings.</p>
 
       <h3>Images</h3>
       <ul>
@@ -530,7 +646,7 @@
         <li>Poems. Photographed in 2010 by Ihumteam13 and released to the public domain. Wikimedia Commons, File: Poetry 1.JPG.</li>
         <li>Close. The station and wharf. Hart Hyatt North photographs, Bancroft Library. Public domain.</li>
       </ul>
-      <p>More photographs and case files are at the National Park Service page on the U.S. Immigration Station and in the National Archives records on the Chinese Exclusion Act.</p>
+      <p>More photographs and case files are at the National Park Service page on the U.S. Immigration Station and in the National Archives records on the Chinese Exclusion Act. The archive script is a separate PDF, for filing. This page is the project.</p>
 
       <h3>Bibliography</h3>
       <ol class="bib">
@@ -550,31 +666,96 @@
   <footer class="end">Behind the Gates · Bailey Saevitzon · Asian American Studies · Fall 2026 · Angel Island, 1910–1940</footer>
 </main>
 
-<button class="sound" id="sound" type="button" aria-pressed="false">Sound off</button>
-<audio id="score" src="audio/score.m4a" loop preload="none"></audio>
+<div class="now" id="now" hidden>
+  <button type="button" id="now-toggle">Pause</button>
+  <div>
+    <p id="now-label">Opening</p>
+    <p class="sub" id="now-time">0:00</p>
+  </div>
+</div>
+
 <script>
-  const score = document.getElementById("score");
-  const button = document.getElementById("sound");
-  const clips = document.querySelectorAll("audio.clip");
-  button.addEventListener("click", async () => {
-    if (score.paused) {
-      score.volume = 0.32;
-      try { await score.play(); button.textContent = "Sound on"; button.setAttribute("aria-pressed", "true"); }
-      catch (err) { button.textContent = "Sound blocked"; }
-    } else {
-      score.pause();
-      button.textContent = "Sound off";
-      button.setAttribute("aria-pressed", "false");
-    }
-  });
-  clips.forEach((clip) => {
-    clip.addEventListener("play", () => {
-      clips.forEach((other) => { if (other !== clip) other.pause(); });
-      if (!score.paused) score.volume = 0.07;
+  const players = [...document.querySelectorAll(".listen")];
+  const dock = document.getElementById("now");
+  const dockButton = document.getElementById("now-toggle");
+  const dockLabel = document.getElementById("now-label");
+  const dockTime = document.getElementById("now-time");
+  let active = null;
+
+  const clock = (value) => {
+    if (!Number.isFinite(value)) return "0:00";
+    const whole = Math.max(0, Math.floor(value));
+    return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+  };
+
+  players.forEach((player) => {
+    const audio = player.querySelector("audio");
+    const button = player.querySelector(".hit");
+    const bar = player.querySelector(".track i");
+    const track = player.querySelector(".track");
+    const time = player.querySelector(".time");
+    const title = player.dataset.title;
+
+    const paint = () => {
+      const duration = audio.duration;
+      const ratio = duration ? audio.currentTime / duration : 0;
+      bar.style.width = (ratio * 100) + "%";
+      track.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+      time.textContent = clock(audio.currentTime) + (duration ? " / " + clock(duration) : "");
+      if (active === audio) dockTime.textContent = time.textContent;
+    };
+
+    const setOn = (on) => player.classList.toggle("is-on", on);
+
+    button.addEventListener("click", async () => {
+      if (audio.paused) {
+        players.forEach((other) => {
+          const clip = other.querySelector("audio");
+          if (clip !== audio) clip.pause();
+        });
+        try {
+          await audio.play();
+        } catch (err) {
+          player.querySelector(".what").textContent = "Tap the button once more to start the recording.";
+        }
+      } else {
+        audio.pause();
+      }
     });
-    const restore = () => { if (!score.paused) score.volume = 0.32; };
-    clip.addEventListener("pause", restore);
-    clip.addEventListener("ended", restore);
+
+    track.addEventListener("click", (event) => {
+      if (!audio.duration) return;
+      const box = track.getBoundingClientRect();
+      audio.currentTime = ((event.clientX - box.left) / box.width) * audio.duration;
+    });
+
+    audio.addEventListener("play", () => {
+      active = audio;
+      setOn(true);
+      dock.hidden = false;
+      dockLabel.textContent = title;
+      dockButton.textContent = "Pause";
+    });
+    audio.addEventListener("pause", () => {
+      setOn(false);
+      if (active === audio) dockButton.textContent = "Play";
+    });
+    audio.addEventListener("ended", () => {
+      setOn(false);
+      paint();
+      if (active === audio) dockButton.textContent = "Replay";
+    });
+    audio.addEventListener("timeupdate", paint);
+    audio.addEventListener("loadedmetadata", paint);
+  });
+
+  dockButton.addEventListener("click", async () => {
+    if (!active) return;
+    if (active.paused) {
+      try { await active.play(); } catch (err) { dockButton.textContent = "Tap again"; }
+    } else {
+      active.pause();
+    }
   });
 </script>
 </body>
